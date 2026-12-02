@@ -26,9 +26,9 @@ describe "Searching for an assessor brel email" do
           body: AssessorStub.new.fetch_request_body,
         )
 
-        response = fetch_assessor_brel_email(assessor_id: "TEST000001")
-        expect(response.status).to eq 200
-        expect(JSON.parse(response.body)).to eq({})
+        response = fetch_assessor_brel_email(assessor_id: "TEST000001", accepted_responses: [404])
+        expect(response.status).to eq 404
+        expect(JSON.parse(response.body)["errors"]).to eq([{ "code" => "NOT_QUALIFIED", "title" => "The requested assessor was not qualified" }])
       end
     end
 
@@ -47,10 +47,10 @@ describe "Searching for an assessor brel email" do
     end
 
     context "when the assessor is not found" do
-      it "returns an empty hash" do
-        response = fetch_assessor_brel_email(assessor_id: "xxxx")
-        expect(response.status).to eq 200
-        expect(JSON.parse(response.body)).to eq({})
+      it "returns an error" do
+        response = fetch_assessor_brel_email(assessor_id: "xxxx", accepted_responses: [404])
+        expect(response.status).to eq 404
+        expect(JSON.parse(response.body)["errors"]).to eq([{ "code" => "NOT_FOUND", "title" => "The requested assessor was not found" }])
       end
     end
   end

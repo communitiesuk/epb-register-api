@@ -31,7 +31,7 @@ describe UseCase::FetchAssessorEmailForBrel do
     end
 
     it "returns an empty response" do
-      expect(use_case.execute("an id")).to eq({})
+      expect { use_case.execute("an id") }.to raise_error(Boundary::AssessorNotFoundException)
     end
   end
 
@@ -41,7 +41,7 @@ describe UseCase::FetchAssessorEmailForBrel do
     end
 
     it "returns an empty response" do
-      expect(use_case.execute("an id")).to eq({})
+      expect { use_case.execute("an id") }.to raise_error(Boundary::AssessorNotQualified)
     end
   end
 end
