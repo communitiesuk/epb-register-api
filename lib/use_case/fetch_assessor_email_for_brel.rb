@@ -8,11 +8,11 @@ module UseCase
       assessor = @assessor_gateway.fetch(scheme_assessor_id)
 
       unless assessor
-        return {}
+        raise Boundary::AssessorNotFoundException
       end
 
       unless assessor.domestic_sap_qualification == "ACTIVE"
-        return {}
+        raise Boundary::AssessorNotQualified
       end
 
       { email: assessor.email }

@@ -311,6 +311,10 @@ module Controller
     get "/api/assessors/:scheme_assessor_id/brel-email", auth_token_has_one_of: %w[assessor:brel-email] do
       data = UseCase::FetchAssessorEmailForBrel.new.execute(params[:scheme_assessor_id])
       json_response(data, 200)
+    rescue Boundary::AssessorNotFoundException
+      not_found_error("The requested assessor was not found")
+    rescue Boundary::AssessorNotQualified
+      error_response 404, "NOT_QUALIFIED", "The requested assessor was not qualified"
     end
 
     get "/api/schemes/:scheme_id/assessors/:scheme_assessor_id",
