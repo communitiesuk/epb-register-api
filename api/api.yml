@@ -381,12 +381,12 @@ paths:
       description: |-
         Search for an assessor by postcode or full name/number.
 
-        Clients with scope `assessor:search` can search by
+        Clients with scope `assessor:search` (e.g. the "Get a new energy certificate" service) can search by
           _either_:
           - a postcode (with scope `assessor:search`) and comma-separated list of qualifications; _or_
           - full name (with scope `assessor:search`) and optional qualification type (domestic or non-domestic)
 
-        Clients with scope `scheme:assessor:fetch` can search by
+        Clients with scope `scheme:assessor:fetch` (e.g. accreditation schemes) can search by
           - firstName AND lastName AND dateOfBirth
       operationId: search-assessors
       security:
@@ -1193,7 +1193,7 @@ paths:
       tags:
         - Manage Assessments
       summary: Update opt-out status of an assessment
-      description: Mark an assessment as opted in or out from search and open data publication
+      description: Used by the EPC register support team to mark an assessment as opted in or out from search and bulk data publication
       operationId: update-assessment-optout-status
       security:
         - oauth:
@@ -1253,7 +1253,7 @@ paths:
       tags:
         - Manage Assessments
       summary: Update the canonical address ID for an assessment
-      description: Update the address ID used to link this assessment with other assessments
+      description: Used by the EPC register support team to update the address ID used to link this assessment with other assessments
       operationId: update-canonical-address-id
       security:
         - oauth:
@@ -3192,7 +3192,7 @@ paths:
       tags:
         - Scotland Assessment Management
       summary: Update opt-out status of a Scottish assessment
-      description: Mark a Scottish assessment as opted in or out from search and open data publication
+      description: Used by the EPC register support team to mark a Scottish assessment as opted in or out from address search
       operationId: update-scottish-assessment-optout-status
       security:
         - oauth:
@@ -3252,7 +3252,7 @@ paths:
       tags:
         - Scotland Assessment Management
       summary: Update the canonical Scottish address ID for an assessment
-      description: Update the Scottish address ID used to link this assessment with other assessments
+      description: Used by the EPC register support team to update the address ID used to link this Scottish assessment with other Scottish assessments
       operationId: update-canonical-scottish-address-id
       security:
         - oauth:
@@ -3311,7 +3311,7 @@ paths:
         - Scotland Data
       summary: Get a Scottish assessment's XML
       description: Get an Energy Performance Assessment (XML document)
-      operationId: get-scottish-assessment-xml
+      operationId: get-scottish-assessment-xml-data
       security:
         - oauth:
             - 'scotland_data:fetch'
