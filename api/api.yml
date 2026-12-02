@@ -467,7 +467,6 @@ paths:
       description: |-
         Return the email address of an assessor if they have the qualification
         to generate a BREL or do a HEM FHS assessment.
-        Otherwise an empty response will be returned.
       operationId: assessor-brel-email
       security:
         - oauth:
@@ -481,7 +480,7 @@ paths:
             $ref: '#/components/schemas/AssessorSchemeId'
       responses:
         '200':
-          description: The email or an empty response if no qualifying assessor is found
+          description: The assessors email
           content:
             application/json:
               schema:
@@ -492,6 +491,12 @@ paths:
                     format: email
         '403':
           description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Assessor not found or unqualified
           content:
             application/json:
               schema:
