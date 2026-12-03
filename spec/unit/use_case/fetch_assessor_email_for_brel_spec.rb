@@ -30,7 +30,7 @@ describe UseCase::FetchAssessorEmailForBrel do
       allow(assessor_gateway).to receive(:fetch).with("an id").and_return(nil)
     end
 
-    it "returns an empty response" do
+    it "raises an error" do
       expect { use_case.execute("an id") }.to raise_error(Boundary::AssessorNotFoundException)
     end
   end
@@ -40,7 +40,7 @@ describe UseCase::FetchAssessorEmailForBrel do
       allow(assessor_gateway).to receive(:fetch).with("an id").and_return(Domain::Assessor.new(email: "test@test.com", domestic_sap_qualification: "SUSPENDED"))
     end
 
-    it "returns an empty response" do
+    it "raises an error" do
       expect { use_case.execute("an id") }.to raise_error(Boundary::AssessorNotQualified)
     end
   end

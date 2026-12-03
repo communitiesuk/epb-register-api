@@ -18,7 +18,7 @@ describe "Searching for an assessor brel email" do
     end
 
     context "when the assessor is unqualified" do
-      it "returns an empty hash" do
+      it "returns an error" do
         scheme_id = add_scheme_and_get_id
         add_assessor(
           scheme_id:,
