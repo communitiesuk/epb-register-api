@@ -63,7 +63,7 @@ GEM
       activerecord (>= 5.a)
       database_cleaner-core (~> 2.0)
     database_cleaner-core (2.1.0)
-    debug (1.11.1)
+    debug (1.11.2)
       irb (~> 1.10)
       reline (>= 0.3.8)
     diff-lcs (1.6.2)
@@ -76,7 +76,7 @@ GEM
       nokogiri (~> 1.18)
       rexml (~> 3.3)
       zeitwerk (~> 2.6)
-    erb (6.0.7)
+    erb (6.1.0)
     faraday (2.15.1)
       faraday-net_http (>= 2.0, < 3.6)
       json
@@ -111,7 +111,7 @@ GEM
     http-form_data (2.3.0)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    io-console (0.9.5)
+    io-console (0.9.6)
     io-like (0.4.0)
     irb (1.19.0)
       pp (>= 0.6.0)
@@ -207,7 +207,7 @@ GEM
       rack (>= 3)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.2.0)
+    rbs (4.3.0)
       logger
       prism (>= 1.6.0)
       tsort
@@ -221,8 +221,8 @@ GEM
     redis-client (0.31.0)
       connection_pool
     regexp_parser (2.13.4)
-    reline (0.7.0)
-      io-console (~> 0.5)
+    reline (0.8.0)
+      io-console (~> 0.9)
     rexml (3.4.8)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
