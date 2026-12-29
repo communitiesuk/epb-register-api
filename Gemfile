@@ -16,7 +16,7 @@ group :test do
   gem "rspec", "~>3.13"
   gem "simplecov", "~>1.4.0"
   gem "timecop", "~> 0.9.12"
-  gem "webmock", "~> 5.1"
+  gem "webmock", "~> 6.0"
   gem "wisper-rspec", "~> 1.0", ">= 1.0.1"
 end
 
